@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <author>
+    <name>SekiBetu</name>
+  </author>
+  <generator uri="https://hexo.io/">Hexo</generator>
+  <id>https://sekibetu.com/</id>
+  <link href="https://sekibetu.com/" rel="alternate"/>
+  <link href="https://sekibetu.com/atom.xml" rel="self"/>
+  <link href="https://pubsubhubbub.appspot.com/" rel="hub"/>
+  <rights>All rights reserved 2026, SekiBetu</rights>
+  <subtitle>记录与分享各种东西</subtitle>
+  <title>惜别的秘密基地</title>
+  <updated>2025-09-16T15:34:20.000Z</updated>
+  <entry>
+    <author>
+      <name>SekiBetu</name>
+    </author>
+    <category term="Hexo" scheme="https://sekibetu.com/tags/Hexo/"/>
+    <category term="RSS" scheme="https://sekibetu.com/tags/RSS/"/>
+    <content>
+      <![CDATA[<p>书接上回：<br><a href="https://sekibetu.com/rss01.html">https://sekibetu.com/rss01.html</a></p><p>通过Follow认证十分简单，首先在Follow上获得需要认证的暗号</p><p><img src="followis/1.png" alt=""></p><p><img src="followis/2.png" alt=""></p><p>此处我选择最简单的修改插件模版的方式，我使用的是atom模版，所以修改atom.xml</p><p><img src="followis/3.png" alt=""></p><p>随便找个地方把暗号插入即可</p><p><img src="followis/4.png" alt=""></p><p>完成后再次部署，查看网站的RSS订阅是否已经存在这个暗号了</p><p><img src="followis/5.png" alt=""></p><p>完成后按下Follow里的认证，无内鬼，暗号正确，就通过了</p><p><img src="followis/6.png" alt=""></p>]]>
+    </content>
+    <id>https://sekibetu.com/followis.html</id>
+    <link href="https://sekibetu.com/followis.html"/>
+    <published>2024-10-14T12:04:50.000Z</published>
+    <summary>
+      <![CDATA[<p>书接上回：<br>
+<a href="https://sekibetu.com/rss01.html">https://sekibetu.com/rss01.html</a></p>
+<p>通过Follow认证十分简单，首先在Follow上获得需要认证的暗号</p>
+<p>]]>
+    </summary>
+    <title>三分钟，让Follow认证我的Hexo博客订阅源</title>
+    <updated>2025-09-16T15:34:20.000Z</updated>
+  </entry>
+  <entry>
+    <author>
+      <name>SekiBetu</name>
+    </author>
+    <category term="RSS" scheme="https://sekibetu.com/tags/RSS/"/>
+    <content>
+      <![CDATA[<h2 id="第一步">第一步</h2><ul><li>安装 <a href="https://github.com/hexojs/hexo-generator-feed">hexo-generator-feed</a> 插件</li></ul><figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">npm install hexo-generator-feed</span><br></pre></td></tr></table></figure><h2 id="第二步">第二步</h2><ul><li>在 Hexo 博客配置文件 <code>_config.yml</code> 中配置上述插件的 <code>hub</code> 项为 <a href="https://pubsubhubbub.appspot.com">Google PubSubHubbub Hub</a></li></ul><figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="attr">feed:</span></span><br><span class="line">  <span class="attr">hub:</span> <span class="string">https://pubsubhubbub.appspot.com</span></span><br></pre></td></tr></table></figure><h2 id="第三步">第三步</h2><ul><li>在部署 Hexo 静态博客的相关站点设置 Webhook, 此处以 GitHub 为例, 在站点仓库新建一个 Webhook</li></ul><p><img src="rss01/01.png" alt=""></p><ul><li><code>Payload URL</code> 的填写格式为</li></ul><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">https://pubsubhubbub.appspot.com/publish?hub.mode=publish&amp;hub.url=站点RSS链接</span><br><span class="line"></span><br><span class="line"># 以本站为例</span><br><span class="line">https://pubsubhubbub.appspot.com/publish?hub.mode=publish&amp;hub.url=https://sekibetu.com/atom.xml</span><br></pre></td></tr></table></figure><ul><li><code>Content type</code> 选择 <code>application/x-www-form-urlencoded</code></li></ul><p><img src="rss01/02.png" alt=""></p><ul><li>在 GitHub 中还可以设置各种触发 Webhook 的方式，因为 Hexo 博客是静态网页，我们可以选择 <code>Page builds</code> , 这样每次站点更新后就会触发 Webhook</li></ul><p><img src="rss01/03.png" alt=""></p><h2 id="第四步">第四步</h2><ul><li>做完上一步之后就大功告成了, 可以在 <a href="https://www.inoreader.com/">Inoreader</a> 等支持 <a href="https://github.com/pubsubhubbub/">PubSubHubbub</a> 协议的 RSS 订阅软件中查看自己的站点是不是已经实时推送了</li></ul><p><img src="rss01/04.png" alt=""></p><ul><li>经过测试，本文在站点更新后也是实时推送了</li></ul><p><img src="rss01/05.png" alt=""></p>]]>
+    </content>
+    <id>https://sekibetu.com/rss01.html</id>
+    <link href="https://sekibetu.com/rss01.html"/>
+    <published>2022-06-29T21:55:05.000Z</published>
+    <summary>
+      <![CDATA[<h2 id="第一步">第一步</h2>
+<ul>
+<li>安装 <a href="https://github.com/hexojs/hexo-generator-feed">hexo-generator-feed</a> 插件</li>
+</ul>
+<figure clas]]>
+    </summary>
+    <title>给 Hexo 博客加上 PubSubHubbub 协议实现 RSS 实时推送</title>
+    <updated>2025-09-16T15:34:20.000Z</updated>
+  </entry>
+  <entry>
+    <author>
+      <name>SekiBetu</name>
+    </author>
+    <category term="Android" scheme="https://sekibetu.com/tags/Android/"/>
+    <category term="Fiddler" scheme="https://sekibetu.com/tags/Fiddler/"/>
+    <category term="HTTPS" scheme="https://sekibetu.com/tags/HTTPS/"/>
+    <category term="FGO" scheme="https://sekibetu.com/tags/FGO/"/>
+    <category term="mitmproxy" scheme="https://sekibetu.com/tags/mitmproxy/"/>
+    <content>
+      <![CDATA[<p>更新 Android 12 系统之后，证书不让安装为 root 证书了，SSL Pinning 也来了，老办法抓不到数据了，于是经过一番摸索，写下了本文，本文理论上适用于所有 APP，不仅仅是 FGO</p><h2 id="第一步">第一步</h2><ul><li><p>参照以下文章安装 <a href="https://github.com/topjohnwu/Magisk/releases/latest">Magisk</a></p></li><li><p><a href="https://sekibetu.com/magisk01.html">https://sekibetu.com/magisk01.html</a></p></li></ul><h2 id="第二步">第二步</h2><ul><li><p>参照以下文章的第二步，在 <a href="https://github.com/topjohnwu/Magisk/releases/latest">Magisk</a> 中刷入对应 Zygisk 版本的 <a href="https://github.com/LSPosed/LSPosed/releases/latest">LSPosed</a> 框架</p></li><li><p><a href="https://sekibetu.com/tiktok01.html">https://sekibetu.com/tiktok01.html</a></p></li></ul><h2 id="第三步">第三步</h2><ul><li><p>下载 <a href="https://github.com/SekiBetu/MagiskTrustUserCerts/releases/latest">MagiskTrustUserCerts</a> 并在 <a href="https://github.com/topjohnwu/Magisk/releases/latest">Magisk</a> 中刷入</p></li><li><p>重启手机</p></li></ul><h2 id="第四步">第四步</h2><ul><li>安装 <a href="https://github.com/SekiBetu/JustTrustMe/releases/latest">JustTrustMe</a> 模块(用来绕过 SSL Pinning)，并在 <a href="https://github.com/LSPosed/LSPosed/releases/latest">LSPosed</a> 中启用，模块作用域指定为 FGO</li></ul><p><img src="sniff01/1.png" alt=""></p><p><img src="sniff01/2.png" alt=""></p><h2 id="第五步">第五步</h2><ul><li><p>下载安装 <a href="https://www.telerik.com/download/fiddler">Fiddler Classic</a> 或 <a href="https://mitmproxy.org/">mitmproxy</a></p></li><li><p>启动 <a href="https://www.telerik.com/download/fiddler">Fiddler Classic</a> 或 <a href="https://mitmproxy.org/">mitmproxy</a> 并进行一些基础设置，以下是 <a href="https://www.telerik.com/download/fiddler">Fiddler Classic</a> 的基础设置， <a href="https://mitmproxy.org/">mitmproxy</a> 并不需要特别设置即可使用，我是通过 <code>python</code> 的 <code>pip install mitmproxy</code> 安装的，所以直接在命令行输入 <code>mitmweb</code> 启动</p></li></ul><p><img src="sniff01/3.png" alt=""></p><p><img src="sniff01/4.png" alt=""></p><ul><li>通过 <code>ipconfig</code> 程序找到你的本地局域网 IPv4 地址</li></ul><p><img src="sniff01/5.png" alt=""></p><ul><li>将其填入手机 WLAN 中的代理设置并保存，端口号为 <a href="https://www.telerik.com/download/fiddler">Fiddler Classic</a> 或 <a href="https://mitmproxy.org/">mitmproxy</a> 的代理端口，默认为 <code>8888</code> 和 <code>8080</code></li></ul><p><img src="sniff01/6.png" alt=""></p><p><img src="sniff01/7.png" alt=""></p><ul><li>使用手机浏览器访问上述 IP 与端口并点击 <code>FiddlerRoot certificate</code> 下载 <a href="https://www.telerik.com/download/fiddler">Fiddler Classic</a> 的证书</li></ul><p><img src="sniff01/8.png" alt=""></p><p><img src="sniff01/9.png" alt=""></p><ul><li>或访问 <a href="mitm.it">mitm.it</a> 下载 <a href="https://mitmproxy.org/">mitmproxy</a> 的证书</li></ul><p><img src="sniff01/10.png" alt=""></p><p><img src="sniff01/11.png" alt=""></p><ul><li><p>从系统设置中安装下载好的证书，以小米的 MIUI 系统为例，在 <code>设置</code> — <code>密码与安全</code> — <code>系统安全</code> — <code>加密与凭证</code> — <code>安装证书</code> — <code>CA证书</code></p></li><li><p>安装完证书重启手机，第三步中的证书提权模块 <a href="https://github.com/SekiBetu/MagiskTrustUserCerts/releases/latest">MagiskTrustUserCerts</a> 会在重启的过程中将安装完的用户证书复制到 root 证书目录以提权</p></li></ul><h2 id="第六步">第六步</h2><ul><li>登录 FGO 使 <a href="https://www.telerik.com/download/fiddler">Fiddler Classic</a> 或 <a href="https://mitmproxy.org/">mitmproxy</a> 抓到用户的数据</li></ul><p><img src="sniff01/12.png" alt=""></p><ul><li>国服一般会在 <code>line3-s2-bili-fate.bilibiligame.net/rongame_beta/rgfate/60_1001/ac.php</code> 这样的路径抓到一个大小较大的包，保存抓到的数据的 Response Body</li></ul><p><img src="sniff01/13.png" alt=""></p><p><img src="sniff01/14.png" alt=""></p><ul><li>将数据导入 <a href="https://github.com/chaldea-center/chaldea/releases/latest">Chaldea</a> 就可以愉快地规划素材刷取了</li></ul><p><img src="sniff01/15.png" alt=""></p><p><img src="sniff01/16.png" alt=""></p>]]>
+    </content>
+    <id>https://sekibetu.com/sniff01.html</id>
+    <link href="https://sekibetu.com/sniff01.html"/>
+    <published>2022-06-08T11:58:22.000Z</published>
+    <summary>
+      <![CDATA[<p>更新 Android 12 系统之后，证书不让安装为 root 证书了，SSL Pinning 也来了，老办法抓不到数据了，于是经过一番摸索，写下了本文，本文理论上适用于所有 APP，不仅仅是 FGO</p>
+<h2 id="第一步">第一步</h2>
+<ul>
+<li>]]>
+    </summary>
+    <title>抓取安卓端FGO游戏数据并导入素材规划软件Chaldea教程(需解锁BootLoader)</title>
+    <updated>2025-09-16T15:34:20.000Z</updated>
+  </entry>
+  <entry>
+    <author>
+      <name>SekiBetu</name>
+    </author>
+    <category term="Android" scheme="https://sekibetu.com/tags/Android/"/>
+    <category term="TikTok" scheme="https://sekibetu.com/tags/TikTok/"/>
+    <category term="Xposed" scheme="https://sekibetu.com/tags/Xposed/"/>
+    <content>
+      <![CDATA[<h2 id="第一步">第一步</h2><ul><li>参照以下文章安装 <a href="https://github.com/topjohnwu/Magisk/releases/latest">Magisk</a></li><li><a href="https://sekibetu.com/magisk01.html">https://sekibetu.com/magisk01.html</a></li></ul><h2 id="第二步">第二步</h2><ul><li>在 <a href="https://github.com/topjohnwu/Magisk/releases/latest">Magisk</a> 设置中启用 Zygisk (关于什么是 Zygisk 请看 <a href="https://topjohnwu.medium.com/state-of-magisk-2021-fe29fdaee458">这篇文章</a> 和 <a href="https://t.me/LSPosed/140">这个公告</a> )</li></ul><p><img src="tiktok01/1.png" alt=""></p><ul><li>下载对应 Zygisk 的 <a href="https://github.com/LSPosed/LSPosed/releases/latest">LSPosed</a> 版本并在 <a href="https://github.com/topjohnwu/Magisk/releases/latest">Magisk</a> 中刷入，然后重启手机</li></ul><p><img src="tiktok01/2.png" alt=""></p><p><img src="tiktok01/3.png" alt=""></p><p><img src="tiktok01/4.png" alt=""></p><h2 id="第三步">第三步</h2><ul><li>安装 <a href="https://play.google.com/store/apps/details?id=com.ss.android.ugc.trill">TikTok</a></li></ul><p><img src="tiktok01/5.png" alt=""></p><h2 id="第四步">第四步</h2><ul><li><p>安装可以修改手机 SIM 卡信息的相关模块( <a href="https://github.com/NekoGirlSAIKOU/AppEnv-Kotlin/releases/latest">应用变量</a>、<a href="https://github.com/Xposed-Modules-Repo/com.variable.apkhook/releases/latest">应用伪装</a>、<a href="https://github.com/Tornaco/Thanox/releases/latest">Thanox</a> 等)，本文以 <a href="https://github.com/Xposed-Modules-Repo/com.variable.apkhook">源计划</a> 模块做演示</p></li><li><p>在 <a href="https://github.com/LSPosed/LSPosed/releases/latest">LSPosed</a> 中激活上述模块并指定模块作用域为 <a href="https://play.google.com/store/apps/details?id=com.ss.android.ugc.trill">TikTok</a></p></li></ul><p><img src="tiktok01/6.png" alt=""></p><p><img src="tiktok01/7.png" alt=""></p><h2 id="第五步">第五步</h2><ul><li>在 <a href="https://github.com/Xposed-Modules-Repo/com.variable.apkhook">源计划</a> 模块 APP 中搜索 <a href="https://play.google.com/store/apps/details?id=com.ss.android.ugc.trill">TikTok</a> 并进入详细设置界面</li></ul><p><img src="tiktok01/8.png" alt=""></p><ul><li>修改 <code>SIM信息</code> 中的 <code>SIM厂商</code> 、 <code>SIM国际</code> 和 <code>SIM名称</code> (不同模块有不同的叫法)，将 SIM 卡伪装成非大陆 SIM 卡即可</li></ul><p><img src="tiktok01/9.png" alt=""></p><h2 id="第六步">第六步</h2><ul><li><p>修改手机的地区，以 MIUI 系统为例，进入 <code>设置</code> —— <code>更多设置</code> —— <code>地区</code> ，设置成中国以外的国家或者地区</p></li><li><p>修改手机的时区，进入 <code>设置</code> —— <code>更多设置</code> —— <code>日期和时间</code> ，关闭 <code>自动设置时区</code> ，进入 <code>选择时区</code> 选择一个非大陆的时区即可，推荐选择马来西亚、台湾、香港等和大陆同一个时区的国家或者地区，这样不会影响手机的时间</p></li></ul><h2 id="第七步">第七步</h2><ul><li><p>保证你的网络环境能够访问 <a href="https://www.tiktok.com/">TikTok 官网</a></p></li><li><p>打开 <a href="https://play.google.com/store/apps/details?id=com.ss.android.ugc.trill">TikTok</a> 开始看视频吧，账号登录、点赞、收藏、关注、评论都可正常使用</p></li></ul><p><img src="tiktok01/10.png" alt=""></p><p><img src="tiktok01/11.png" alt=""></p><p><img src="tiktok01/12.png" alt=""></p>]]>
+    </content>
+    <id>https://sekibetu.com/tiktok01.html</id>
+    <link href="https://sekibetu.com/tiktok01.html"/>
+    <published>2022-06-03T14:42:31.000Z</published>
+    <summary>
+      <![CDATA[<h2 id="第一步">第一步</h2>
+<ul>
+<li>参照以下文章安装 <a href="https://github.com/topjohnwu/Magisk/releases/latest">Magisk</a></li>
+<li><a href="https://s]]>
+    </summary>
+    <title>国际版抖音TikTok改区观看方法(需解锁BootLoader)</title>
+    <updated>2025-09-16T15:34:20.000Z</updated>
+  </entry>
+  <entry>
+    <author>
+      <name>SekiBetu</name>
+    </author>
+    <category term="Magisk" scheme="https://sekibetu.com/tags/Magisk/"/>
+    <category term="Android" scheme="https://sekibetu.com/tags/Android/"/>
+    <content>
+      <![CDATA[<p>本文 PDF 版：<a href="magisk01/magisk01.pdf">magisk01.pdf</a></p><p>Magisk 官方教程指路：<a href="https://topjohnwu.github.io/Magisk/install.html">https://topjohnwu.github.io/Magisk/install.html</a></p><p>本文仅为官方教程中最通用的一种方法的个人实践过程(Ramdisk、vbmeta 验证和三星手机的问题还请自行查阅上述官方教程)</p><h2 id="食材准备：">食材准备：</h2><ul><li><p>手机一部，本文以 红米 K30Pro (MIUI 13 Android 12) 做演示</p></li><li><p>电脑一台，本文以 Windows 11 系统 做演示</p></li><li><p>USB 线一根</p></li></ul><h2 id="厨具准备：">厨具准备：</h2><ul><li><p><a href="https://developer.android.com/studio/releases/platform-tools">Android SDK Platform-Tools</a></p></li><li><p><a href="https://developer.android.com/studio/run/win-usb">Google USB</a></p></li><li><p><a href="https://github.com/topjohnwu/Magisk/releases/latest">Magisk</a></p></li></ul><h2 id="烹饪步骤：">烹饪步骤：</h2><ul><li><p>通过小米官方的 <a href="https://www.miui.com/unlock/download.html">解锁工具</a> 解锁手机的 BootLoader (不同的厂商有不同的解锁方式，也有一些厂商不支持解锁 BootLoader)</p></li><li><p>把下载好的 <a href="https://developer.android.com/studio/releases/platform-tools">Android SDK Platform-Tools</a> 压缩包解压到一个文件夹中</p></li></ul><p><img src="magisk01/1.png" alt=""></p><ul><li>【可选步骤】将上述文件夹的路径加入到系统环境变量以使 <code>adb</code> 、<code>fastboot</code>等程序能够在任意位置调用(如果不进行此处步骤，则下述步骤中的 <code>cmd</code> 和 <code>powershell 7</code> 请在上述 <a href="https://developer.android.com/studio/releases/platform-tools">Android SDK Platform-Tools</a> 解压后的文件夹目录中运行，并替换 <code>adb</code> 和 <code>fastboot</code> 指令为 <code>.\adb.exe</code> 和 <code>.\fastboot.exe</code> 执行)</li></ul><p><img src="magisk01/2.png" alt=""></p><ul><li><p>通过手机品牌官网下载或者以抓包的方式获取手机的系统安装包并解压获得 <code>boot.img</code> 文件</p></li><li><p>在手机上安装 <a href="https://github.com/topjohnwu/Magisk/releases/latest">Magisk</a></p></li><li><p>将上述步骤获取到的 <code>boot.img</code> 文件传输到手机中，并用 <a href="https://github.com/topjohnwu/Magisk/releases/latest">Magisk</a> 对其进行修补</p></li></ul><p><img src="magisk01/3.png" alt=""></p><p><img src="magisk01/4.png" alt=""></p><p><img src="magisk01/5.png" alt=""></p><p><img src="magisk01/6.png" alt=""></p><ul><li><p>将修补后的 <code>magisk_patched-25000_XXXXX.img</code> 文件传输回电脑</p></li><li><p>将手机通过 USB 连上电脑并启用手机的 USB 调试模式，然后设置为文件传输模式(各品牌手机不同，小米手机可以通过 <code>我的设备 </code> —— <code>全部参数</code> —— 多次点击 <code>MIUI版本</code> 开启开发者模式，在 <code>更多设置</code> —— <code>开发者选项</code> 中启用 <code>USB调试</code> 选项)</p></li><li><p>【可选步骤，适用于 USB 连接有问题的人】下载 <a href="https://developer.android.com/studio/run/win-usb">Google USB</a> 驱动压缩包并解压到一个文件夹后安装</p></li></ul><p><img src="magisk01/7.png" alt=""></p><p><img src="magisk01/8.png" alt=""></p><p><img src="magisk01/9.png" alt=""></p><p><img src="magisk01/10.png" alt=""></p><ul><li><p>在电脑上打开 <code>cmd</code> 或者 <code>powershell 7</code> ，输入 <code>adb devices</code> 回车执行查看是否能检测到手机，如果没有检测到则返回上一步安装 <a href="https://developer.android.com/studio/run/win-usb">Google USB</a> 驱动</p></li><li><p>继续输入 <code>adb reboot bootloader</code> 回车执行使手机进入 fastboot 模式(也可以在手机关机状态下，同时按住 <code>电源</code> 和 <code>音量+</code> 键几秒后进入)</p></li></ul><p><img src="magisk01/11.png" alt=""></p><ul><li><p>继续输入 <code>fastboot flash boot 路径\magisk_patched-25000_XXXXX.img</code> 回车执行刷入通过 <a href="https://github.com/topjohnwu/Magisk/releases/latest">Magisk</a> 修补后的上述文件</p></li><li><p>继续输入 <code>fastboot reboot</code> 或者长按电源键关机后重启手机，至此，<a href="https://github.com/topjohnwu/Magisk/releases/latest">Magisk</a> 的安装就完成了</p></li></ul><p><img src="magisk01/12.png" alt=""></p><h2 id="关于系统升级">关于系统升级</h2><ul><li>看了以上的安装过程可以得知的一点是，<a href="https://github.com/topjohnwu/Magisk/releases/latest">Magisk</a> 是通过修改 <code>boot.img</code> 生效的，所以在升级系统的时候，只要让升级包里的 <code>boot.img</code> 被 <a href="https://github.com/topjohnwu/Magisk/releases/latest">Magisk</a> 修补一遍，再升级系统，就可以让 <a href="https://github.com/topjohnwu/Magisk/releases/latest">Magisk</a> 在升级系统后不失效</li></ul>]]>
+    </content>
+    <id>https://sekibetu.com/magisk01.html</id>
+    <link href="https://sekibetu.com/magisk01.html"/>
+    <published>2022-06-03T11:58:39.000Z</published>
+    <summary>
+      <![CDATA[<p>本文 PDF 版：<a href="magisk01/magisk01.pdf">magisk01.pdf</a></p>
+<p>Magisk 官方教程指路：<a href="https://topjohnwu.github.io/Magisk/install.html">]]>
+    </summary>
+    <title>十分钟学会Magisk的安装</title>
+    <updated>2025-09-16T15:34:20.000Z</updated>
+  </entry>
+  <entry>
+    <author>
+      <name>SekiBetu</name>
+    </author>
+    <category term="Python3" scheme="https://sekibetu.com/tags/Python3/"/>
+    <category term="反编译" scheme="https://sekibetu.com/tags/%E5%8F%8D%E7%BC%96%E8%AF%91/"/>
+    <content>
+      <![CDATA[<p>笔者因为一些原因，需要反编译别人打包好的 Python3 写的 exe 程序获得其源码，但是本人对于 Python 的反编译是一窍不通的，于是在十分钟的谷歌学习后，这篇文章诞生了</p><h2 id="第一步">第一步</h2><p>首先，我们安装完 python 并且配置好环境变量后，去下载 <a href="http://pyinstxtractor.py">pyinstxtractor.py</a> 这个工具，他能把 PyInstaller 打包的 exe 文件里包含的依赖库和已编译好的 .pyd 或者 .pyc 字节码文件给“解压”出来，这其中，.pyd 文件的反编译特别复杂（因为 .pyd 其实是已经编译成 .c 后封装成类似 .dll 的东西了，根本看不出 Python 的源码了），技术力不足的我这部分无能为力，本次讲的是 .pyc 的反编译。</p><figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">python pyinstxtractor.py Test.exe</span><br></pre></td></tr></table></figure><p>运行工具“解压”完成后，</p><p><img src="pydecompile/1.jpg" alt=""></p><p>我们看到目录中生成了一个文件夹：</p><p><img src="pydecompile/2.jpg" alt=""></p><p>图中的 Test.exe_extracted 文件夹便是 Test.exe 文件被“解压”后的结果，然后我们找到类型为.pyc 的字节码文件（或者如下图所示的类型为文件的文件）</p><p><img src="pydecompile/3.jpg" alt=""></p><p>然后把他们改为后缀名为 .pyc 的字节码文件（因为上述工具解压过程无法识别这些二进制的文件所以没有自动改后缀）</p><p>【这里剧透下：其实是因为这些字节码文件标头的幻数被人删除了】</p><h2 id="第二步">第二步</h2><p>接着，我们开始对上述“解压”出来的已编译的 .pyc 字节码文件进行反编译</p><p>首先，pip 安装 uncompyle6：<a href="https://pypi.org/project/uncompyle6/">https://pypi.org/project/uncompyle6/</a></p><figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">pip install uncompyle6</span><br></pre></td></tr></table></figure><p>然后试着直接使用一次：</p><figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">uncompyle6 Test.pyc</span><br></pre></td></tr></table></figure><p><img src="pydecompile/4.jpg" alt=""></p><p>然后我们发现，提示的是“导入错误：Test.pyc 中有无法识别的幻数 227”</p><p>这个 227 其实是十六进制的数字，我们用 WinHex 打开 Test.pyc 查看一下：</p><p><img src="pydecompile/5.jpg" alt=""></p><p>我们发现，并没有什么特征，我们继续把同目录的 struct 文件打开看一下：</p><p><img src="pydecompile/6.jpg" alt=""></p><p>我们发现，这里也有一个“E3”，而十六进制的 E3 恰好就是 227，诶，我们发现，幻数 227 是错误的，说明，在这个 E3 前面，本来应该有一个正确的幻数，在编译成.pyc 字节码文件的过程中，可能被人篡改或者删除了，而我这个情况是被人删除了，那我们手动插入这个数字进去试试：</p><p><img src="pydecompile/7.jpg" alt=""></p><p><img src="pydecompile/8.jpg" alt=""></p><p><img src="pydecompile/9.jpg" alt=""></p><p><img src="pydecompile/10.jpg" alt=""></p><p><img src="pydecompile/11.jpg" alt=""></p><p>然后我们再试一次反编译：</p><p><img src="pydecompile/12.jpg" alt=""></p><p>提示成功，源码也显示了出来，查看不方便的话可以这样写：</p><figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">uncompyle6 Test.pyc &gt; Test.py</span><br></pre></td></tr></table></figure><p><img src="pydecompile/13.jpg" alt=""></p><p>这样根目录就会出现反编译完成的 .py 源码文件了</p><p><img src="pydecompile/14.jpg" alt=""></p><h1>后记</h1><p>新版本的 <a href="http://pyinstxtractor.py">pyinstxtractor.py</a> 已经增加了自动补全 python 版本幻数的功能了：</p><p><a href="https://github.com/extremecoders-re/pyinstxtractor">https://github.com/extremecoders-re/pyinstxtractor</a></p><h2 id="批量反编译">批量反编译</h2><p>笔者又在 github 上找到了一个批量反编译 .pyc 字节码文件的脚本：</p><p><a href="https://github.com/jazlopez/py-recursive-uncompyle6">https://github.com/jazlopez/py-recursive-uncompyle6</a></p><p>这个脚本会自动搜索自身所在的目录及其子目录下的所有 .pyc 字节码文件，然后通过安装好的 uncompyle6 进行反编译，不足之处是，反编译后只会把反编译完的 .py 源码文件扔在原文件旁，而不是另建文件夹储存。</p><p>不过，我们可以修改这个脚本中的 uncompyle_to 参数来指定输出文件夹</p><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">uncompyle_to = os.path.join(parent, i[<span class="string">&quot;dirname&quot;</span>], i[<span class="string">&quot;name&quot;</span>])</span><br></pre></td></tr></table></figure><p>因为笔者没有这个需求，所以这个代码逻辑的修改就留给读者你了，改完记得去给原项目 PR 哦</p>]]>
+    </content>
+    <id>https://sekibetu.com/pydecompile.html</id>
+    <link href="https://sekibetu.com/pydecompile.html"/>
+    <published>2020-05-19T06:32:20.000Z</published>
+    <summary>
+      <![CDATA[<p>笔者因为一些原因，需要反编译别人打包好的 Python3 写的 exe 程序获得其源码，但是本人对于 Python 的反编译是一窍不通的，于是在十分钟的谷歌学习后，这篇文章诞生了</p>
+<h2 id="第一步">第一步</h2>
+<p>首先，我们安装完 python 并且]]>
+    </summary>
+    <title>记一次反编译PyInstaller打包的可执行文件获得其Python源码的过程</title>
+    <updated>2026-07-21T11:32:41.163Z</updated>
+  </entry>
+  <entry>
+    <author>
+      <name>SekiBetu</name>
+    </author>
+    <category term="桥接" scheme="https://sekibetu.com/tags/%E6%A1%A5%E6%8E%A5/"/>
+    <category term="光猫" scheme="https://sekibetu.com/tags/%E5%85%89%E7%8C%AB/"/>
+    <category term="Fiddler" scheme="https://sekibetu.com/tags/Fiddler/"/>
+    <content>
+      <![CDATA[<p>​ 大家都知道，电信的光猫一般性能都比较差，在实现了光电转换功能的同时，默认的路由模式会让光猫背负起本来是路由器在干的拨号上网功能，笔者最近发现家里的网时不时会断流一秒，导致玩彩虹六号卡卡的，就想着如何改桥接，先是在网上搜到了通用的超级管理员密码 telecomadmin nE7jA%5m，但试了下发现是错误的，并且网上那种固定端口获取 dump 文件的方法也不适用于我的光猫，于是拨打客服电话问了问，客服也不愿意说，就只能自己动手了</p><p>​ 以下是全过程记录：</p><h2 id="第一步">第一步</h2><p>​ 首先，安装抓包软件 Fiddler Classic，然后准备好一个 fat32 格式的 U 盘，并在里面新建一个文件夹</p><p><img src="gmqj/1.jpg" alt=""></p><p>然后插到光猫上，浏览器输入 192.168.1.1 进入天翼网关</p><p>输入光猫背后贴的用户账号密码，就是 useradmin 那个</p><p>然后进入存储管理，我们发现，U 盘被识别出来了</p><p><img src="S:/hexo/source/_posts/2.jpg" alt=""></p><p>这时我们启动 fidder，然后选择下图所示的事前断点</p><p><img src="gmqj/3.jpg" alt=""></p><p>然后手动去点击文件夹目录，你会发现，点不动，点不动就对了</p><p>这时去寻找到 cgi-bin/luci/admin/storage/openFolder 这条 URL</p><p>然后我们把其中的 U 盘路径改成斜杠，就是进入光猫根目录的意思</p><p><img src="gmqj/4.jpg" alt=""></p><p>最后点击 Run to Completion，执行完毕</p><p>再把断点给关了</p><p><img src="gmqj/5.jpg" alt=""></p><p>你会发现，我们已经进入到了光猫的根目录（如果没进去，刷新下页面，应该是登录信息过期了，整个过程再做一遍，手速要快点）</p><p><img src="gmqj/6.jpg" alt=""></p><p>接着我们把这个路径下的文件复制出来到你的 U 盘里</p><p><img src="gmqj/7.jpg" alt=""></p><p><img src="S:/hexo/source/_posts/8.jpg" alt=""></p><p>这时候就可以把 U 盘拔了插电脑上了</p><h2 id="第二步">第二步</h2><p>​ 拿到设置文件后，我们发现，表面是 xml 格式，但是实际是加密过的二进制文件，这里引用下 52 破解一个大佬的解码猜测过程</p><p><a href="https://www.52pojie.cn/thread-1005978-1-1.html">https://www.52pojie.cn/thread-1005978-1-1.html</a></p><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br></pre></td><td class="code"><pre><span class="line">function UnZipCofing(Fname: string): string;</span><br><span class="line">var</span><br><span class="line">  ds: TDecompressionStream;</span><br><span class="line">  ms, fs, tmpfs: TMemoryStream;</span><br><span class="line">  ss: TStringStream;</span><br><span class="line">  bufferSize, blockSize, nextOff: LongWord;</span><br><span class="line">begin</span><br><span class="line">  fs := TMemoryStream.Create;</span><br><span class="line">  tmpfs := TMemoryStream.Create;</span><br><span class="line">  ms := TMemoryStream.Create;</span><br><span class="line">  ss := TStringStream.Create(&#x27;&#x27;);</span><br><span class="line">  if not FileExists(Fname) then</span><br><span class="line">  begin</span><br><span class="line">    ShowMessage(&#x27;文件不存在！&#x27;);</span><br><span class="line">    exit;</span><br><span class="line">  end;</span><br><span class="line">  try</span><br><span class="line">    fs.LoadFromFile(Fname);</span><br><span class="line">    nextOff := 60;</span><br><span class="line">    while nextOff &gt; 0 do</span><br><span class="line">    begin</span><br><span class="line">      fs.Seek(nextOff, soFromBeginning);</span><br><span class="line">  //读取缓冲区大小</span><br><span class="line">      fs.Read(bufferSize, SizeOf(bufferSize));</span><br><span class="line">      bufferSize := Swap32(bufferSize);</span><br><span class="line">  //读取压缩块大小</span><br><span class="line">      fs.Read(blockSize, SizeOf(blockSize));</span><br><span class="line">      blockSize := Swap32(blockSize);</span><br><span class="line">  //读取下一块位置</span><br><span class="line">      fs.Read(nextOff, SizeOf(nextOff));</span><br><span class="line">      nextOff := Swap32(nextOff);</span><br><span class="line">      //复制压缩数据块到临时数据流</span><br><span class="line">      tmpfs.Clear;</span><br><span class="line">      tmpfs.CopyFrom(fs, blockSize);</span><br><span class="line">      tmpfs.Position := 0;</span><br><span class="line">      //解压数据块</span><br><span class="line">      ds := TDecompressionStream.Create(tmpfs);</span><br><span class="line">      ms.SetSize(bufferSize);</span><br><span class="line">      ZeroMemory(ms.Memory, bufferSize);</span><br><span class="line">      ms.Position := 0;</span><br><span class="line">      ds.Read(ms.Memory^, bufferSize);</span><br><span class="line">      //将解压后的数据流复制到字符串数据流</span><br><span class="line">      ss.CopyFrom(ms, 0);</span><br><span class="line">      ds.Free;</span><br><span class="line">    end;&#123;end while&#125;</span><br><span class="line">    //输出合并后的字符串流。</span><br><span class="line">    Result := ss.DataString;</span><br><span class="line">  finally</span><br><span class="line">    //垃圾回收</span><br><span class="line">    fs.Free;</span><br><span class="line">    tmpfs.Free;</span><br><span class="line">    ms.Free;</span><br><span class="line">    ss.Free;</span><br><span class="line">  end;</span><br><span class="line">end;</span><br></pre></td></tr></table></figure><p>鉴于 delphi 太冷门了，没有学习价值，所以可以选择直接下载现成的工具 RouterPassView（软件有壳，杀软会误报）</p><p><a href="https://www.nirsoft.net/utils/router_password_recovery.html">https://www.nirsoft.net/utils/router_password_recovery.html</a></p><p>解密出来之后我们搜索到如下的字段</p><p><img src="S:/hexo/source/_posts/9.jpg" alt=""></p><p>光猫管理员的账号密码也就出来了</p><p>登录之后我们发现，wow，界面都变了，直接迅速找到网络设置，业务类型是上网的那个连接，我们在超管的情况下只能看到拨号上网的账号，密码可以用到网上营业厅的宽带密码服务去重置或者修改，按道理装完宽带给的回执也会记录你的账号密码</p><p>然后路由改成桥接，其他默认配置建议小白不要碰</p><p><img src="gmqj/10.jpg" alt=""></p><p>这里的 QoS 模块也可以顺手设置一下（注意，此处的 QoS 是用来控制你上网流量、电话和 IPTV 流量的优先级的）</p><p><img src="gmqj/11.jpg" alt=""></p><p>然后，我们到路由器上，直接把以前的自动获取 IP 模式换成拨号上网模式（路由器设置地址和界面大家都不一样，发挥主观能动性，找到类似的设置即可，我这边路由器是浏览器输入 192.168.0.1 进入，别的路由器可以找说明书有说如何进入）</p><p><img src="gmqj/12.jpg" alt=""></p><p>然后我们拿国人开发的小工具</p><p><a href="https://github.com/HMBSbige/NatTypeTester/releases">https://github.com/HMBSbige/NatTypeTester/releases</a></p><p>测下 NAT 类型</p><p><img src="gmqj/13.jpg" alt=""></p><p>我们发现，是 NAT1 的 FullCone</p><p>到这一步，就结束了</p><p>enjoy it！</p>]]>
+    </content>
+    <id>https://sekibetu.com/gmqj.html</id>
+    <link href="https://sekibetu.com/gmqj.html"/>
+    <published>2020-05-09T01:11:01.000Z</published>
+    <summary>
+      <![CDATA[<p>​ 大家都知道，电信的光猫一般性能都比较差，在实现了光电转换功能的同时，默认的路由模式会让光猫背负起本来是路由器在干的拨号上网功能，笔者最近发现家里的网时不时会断流一秒，导致玩彩虹六号卡卡的，就想着如何改桥接，先是在网上搜到了通用的超级管理员密码 telecomadmin]]>
+    </summary>
+    <title>记一次拿到光猫超管账号改路由为桥接的过程</title>
+    <updated>2025-09-16T15:34:20.000Z</updated>
+  </entry>
+  <entry>
+    <author>
+      <name>SekiBetu</name>
+    </author>
+    <category term="Windows" scheme="https://sekibetu.com/tags/Windows/"/>
+    <category term="UWP" scheme="https://sekibetu.com/tags/UWP/"/>
+    <content>
+      <![CDATA[<p>​微软服务器对于大陆的连接质量不是很好，很多 UWP 应用时常无法正常使用，而且，UWP 应用是与系统网络隔离的，那么，如何让 UWP 的流量走代理呢，微软官方的开发者中心给出了一个方法：</p><p><a href="https://docs.microsoft.com/en-us/windows/iot-core/develop-your-app/loopback">https://docs.microsoft.com/en-us/windows/iot-core/develop-your-app/loopback</a></p><p>以下是实施这个方法的全过程：</p><h2 id="情景一（单个设置）：">情景一（单个设置）：</h2><p>首先打开注册表，Win+R 键，输入 regedit 回车</p><p><img src="uwp01/1.png" alt=""></p><p>找到以下路径：</p><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">HKEY_CURRENT_USER\Software\Classes\Local Settings\Software\Microsoft\Windows\CurrentVersion\AppContainer\Mappings</span><br></pre></td></tr></table></figure><p><img src="uwp01/2.png" alt=""></p><p>其中，左边的注册表项即为应用的 SID 值</p><p><img src="uwp01/3.png" alt=""></p><p>右边的 DisplayName 对应的值即为应用的名称，比如这里就是 Windows 商店</p><p><img src="uwp01/4.png" alt=""></p><p>接着，使用管理员权限打开 CMD 或者 Powershell</p><p><img src="uwp01/5.png" alt=""></p><p>输入</p><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">CheckNetIsolation.exe loopbackexempt -a -p=SID</span><br></pre></td></tr></table></figure><p>其中的 SID 填上之前我们找到的</p><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">S-1-15-2-1609473798-1231923017-684268153-4268514328-882773646-2760585773-1760938157</span><br></pre></td></tr></table></figure><p>回车之后即可解除 UWP 应用的网络隔离</p><p><img src="uwp01/6.png" alt=""></p><h2 id="情景二（批量设置）：">情景二（批量设置）：</h2><p>使用管理员权限运行 CMD，输入以下的命令，回车即可</p><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">FOR /F <span class="string">&quot;tokens=11 delims=\&quot; %p IN (&#x27;REG QUERY &quot;</span>HKCU\Software\Classes\Local Settings\Software\Microsoft\Windows\CurrentVersion\AppContainer\Mappings<span class="string">&quot;&#x27;) DO CheckNetIsolation.exe LoopbackExempt -a -p=%p</span></span><br></pre></td></tr></table></figure><p><img src="uwp01/7.gif" alt=""></p><p>或者使用 PowerShell 指令也行：</p><figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">Get-ChildItem</span> <span class="literal">-Path</span> Registry::<span class="string">&quot;HKCU\Software\Classes\Local Settings\Software\Microsoft\Windows\CurrentVersion\AppContainer\Mappings\&quot;</span> <span class="literal">-name</span> | <span class="built_in">ForEach-Object</span> &#123;CheckNetIsolation.exe LoopbackExempt <span class="literal">-a</span> <span class="literal">-p</span>=<span class="string">&quot;<span class="variable">$_</span>&quot;</span>&#125;</span><br></pre></td></tr></table></figure><h2 id="题外话">题外话</h2><p>​ UWP 应用作为微软主推的一种体系，近年来虽然有很多人响应并开发了很多优质的应用，但是，到现在还是半死不活的，和 Chrome 浏览器的 PWA 应用凑成了一对难兄难弟，呜呼哀哉。</p>]]>
+    </content>
+    <id>https://sekibetu.com/uwp01.html</id>
+    <link href="https://sekibetu.com/uwp01.html"/>
+    <published>2020-05-05T06:09:53.000Z</published>
+    <summary>
+      <![CDATA[<p>​微软服务器对于大陆的连接质量不是很好，很多 UWP 应用时常无法正常使用，而且，UWP 应用是与系统网络隔离的，那么，如何让 UWP 的流量走代理呢，微软官方的开发者中心给出了一个方法：</p>
+<p><a href="https://docs.microsoft.com]]>
+    </summary>
+    <title>Windows系统如何解除UWP应用的网络隔离</title>
+    <updated>2025-09-16T15:34:20.000Z</updated>
+  </entry>
+</feed>
